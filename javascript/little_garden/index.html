@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Little Garden 🌱</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">🌻 My Little Garden</div>
+        <button class="sound-btn" onclick="toggleSound()" id="soundBtn">
+            🔊 Sound On
+        </button>
+    </header>
+
+    <!-- HOME PAGE -->
+    <section id="home" class="page active">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Welcome to My Little Garden! 🌈</h1>
+                <p>Let's learn, play and grow together!</p>
+                <button class="main-btn" onclick="showPage('learn')">
+                    Let's Explore! 🌱
+                </button>
+            </div>
+            <div class="hero-image">🍎 🍓 🥕 🌽 🍉</div>
+        </div>
+
+        <h2 class="section-title">✨ Choose Your Adventure!</h2>
+
+        <div class="game-grid">
+            <div class="game-card pink" onclick="showPage('learn')">
+                <div class="game-icon">🍎</div>
+                <h3>Meet the Fruits</h3>
+                <p>Discover yummy fruits!</p>
+                <button>Let's Go!</button>
+            </div>
+
+            <div class="game-card yellow" onclick="showPage('basket')">
+                <div class="game-icon">🧺</div>
+                <h3>Fill the Basket</h3>
+                <p>Collect your favourite fruits!</p>
+                <button>Let's Go!</button>
+            </div>
+
+            <div class="game-card blue" onclick="showPage('sorting')">
+                <div class="game-icon">🌈</div>
+                <h3>Color Sorting</h3>
+                <p>Match fruits by colour!</p>
+                <button>Let's Go!</button>
+            </div>
+
+            <div class="game-card green" onclick="showPage('garden')">
+                <div class="game-icon">🌱</div>
+                <h3>Grow a Garden</h3>
+                <p>Plant your little seeds!</p>
+                <button>Let's Go!</button>
+            </div>
+
+            <div class="game-card purple" onclick="showPage('quiz')">
+                <div class="game-icon">⭐</div>
+                <h3>Fun Quiz</h3>
+                <p>Test what you learned!</p>
+                <button>Let's Go!</button>
+            </div>
+        </div>
+
+        <div class="reward">
+            ⭐ Keep playing and become a Garden Superstar! ⭐
+        </div>
+    </section>
+
+    <!-- LEARNING PAGE -->
+    <section id="learn" class="page">
+        <button class="back-btn" onclick="showPage('home')">⬅ Home</button>
+
+        <h1>🍎 Meet the Fruits & Vegetables!</h1>
+        <p class="subtitle">Tap a card to learn its name!</p>
+
+        <div class="category-buttons">
+            <button onclick="displayFoods('all')">All</button>
+            <button onclick="displayFoods('fruit')">🍓 Fruits</button>
+            <button onclick="displayFoods('vegetable')">🥕 Vegetables</button>
+        </div>
+
+        <div class="food-grid" id="foodGrid"></div>
+    </section>
+
+    <!-- BASKET GAME -->
+    <section id="basket" class="page">
+        <button class="back-btn" onclick="showPage('home')">⬅ Home</button>
+
+        <h1>🧺 Fill Your Basket!</h1>
+        <p class="subtitle">Click a fruit to put it in your basket!</p>
+
+        <div class="basket-score">
+            Fruits collected: <span id="basketScore">0</span>
+        </div>
+
+        <div class="food-grid basket-foods" id="basketFoods"></div>
+
+        <div class="basket-area">
+            <div class="basket-icon">🧺</div>
+            <div id="basketItems">Your basket is empty!</div>
+        </div>
+
+        <button class="reset-btn" onclick="resetBasket()">Start Again ↻</button>
+    </section>
+
+    <!-- COLOR SORTING -->
+    <section id="sorting" class="page">
+        <button class="back-btn" onclick="showPage('home')">⬅ Home</button>
+
+        <h1>🌈 Color Sorting Game!</h1>
+        <p class="subtitle">Find the fruit that matches the colour!</p>
+
+        <div class="sort-question">
+            <h2>Find a <span id="targetColor">RED</span> fruit!</h2>
+            <div id="colorEmoji">🔴</div>
+        </div>
+
+        <div class="food-grid" id="sortingGrid"></div>
+
+        <p id="sortMessage" class="message"></p>
+        <p>⭐ Correct answers: <span id="sortScore">0</span></p>
+    </section>
+
+    <!-- GARDEN GAME -->
+    <section id="garden" class="page">
+        <button class="back-btn" onclick="showPage('home')">⬅ Home</button>
+
+        <h1>🌱 Grow Your Little Garden!</h1>
+        <p class="subtitle">Click the garden to plant and grow your seed!</p>
+
+        <div class="garden-area">
+            <div class="sun">☀️</div>
+            <div id="plant" class="plant">🌰</div>
+            <div class="soil">━━━━━━━━━━━━━━━━</div>
+        </div>
+
+        <h2 id="gardenMessage">Your seed is waiting!</h2>
+
+        <button class="main-btn" onclick="growPlant()">
+            💧 Water My Plant!
+        </button>
+
+        <button class="reset-btn" onclick="resetPlant()">
+            Plant a New Seed ↻
+        </button>
+    </section>
+
+    <!-- QUIZ PAGE -->
+    <section id="quiz" class="page">
+        <button class="back-btn" onclick="showPage('home')">⬅ Home</button>
+
+        <h1>⭐ Little Garden Quiz!</h1>
+        <p class="subtitle">Let's see what you know!</p>
+
+        <div class="quiz-box">
+            <h2 id="questionNumber">Question 1</h2>
+            <div id="quizEmoji">🍎</div>
+            <h2 id="quizQuestion">Which fruit is red?</h2>
+
+            <div id="quizOptions" class="quiz-options"></div>
+
+            <p id="quizMessage" class="message"></p>
+
+            <p>Score: <span id="quizScore">0</span></p>
+
+            <button class="main-btn" id="nextQuestion" onclick="nextQuiz()">
+                Next Question ➡
+            </button>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>🌻 Made with love for little learners! 🌻</p>
+        <p>Learn • Play • Grow • Smile</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

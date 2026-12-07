@@ -1,0 +1,475 @@
+
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Baloo 2', 'Comic Sans MS', cursive;
+    background: #f4ffe9;
+    color: #365b38;
+}
+
+/* HEADER */
+
+header {
+    background: #ffffff;
+    padding: 15px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 10px #00000010;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    color: #4c9b55;
+}
+
+.sound-btn {
+    background: #fff1ad;
+    border: none;
+    border-radius: 30px;
+    padding: 10px 18px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+/* PAGES */
+
+.page {
+    display: none;
+    padding: 35px 7%;
+    min-height: 75vh;
+    text-align: center;
+}
+
+.page.active {
+    display: block;
+}
+
+/* HOME HERO */
+
+.hero {
+    background: linear-gradient(135deg, #c8f3b9, #fff3bd);
+    border-radius: 30px;
+    padding: 65px 25px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 5vw, 48px);
+    color: #36844c;
+    line-height: 1.2;
+}
+
+.hero p {
+    font-size: 20px;
+    margin: 15px 0 25px;
+}
+
+.hero-image {
+    font-size: clamp(40px, 7vw, 75px);
+    animation: bounce 2s infinite;
+}
+
+/* BUTTONS */
+
+button {
+    transition: 0.25s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.03);
+}
+
+button:focus-visible {
+    outline: 3px solid #39894c;
+    outline-offset: 3px;
+}
+
+.main-btn {
+    background: #4da65b;
+    color: white;
+    border: none;
+    padding: 13px 30px;
+    font-size: 19px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: bold;
+}
+
+.back-btn {
+    display: block;
+    background: #ffdf8c;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+.section-title {
+    margin: 45px 0 25px;
+    font-size: 30px;
+}
+
+/* GAME CARDS */
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 22px;
+}
+
+.game-card {
+    padding: 25px 15px;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px #0000000b;
+}
+
+.game-card:hover {
+    transform: translateY(-8px) rotate(-1deg);
+}
+
+.game-icon {
+    font-size: 60px;
+    margin-bottom: 10px;
+}
+
+.game-card h3 {
+    font-size: 22px;
+}
+
+.game-card p {
+    margin: 8px 0;
+}
+
+.game-card button {
+    background: white;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 20px;
+    margin-top: 10px;
+    color: #416d44;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.pink { background: #ffdfeb; }
+.yellow { background: #fff0bb; }
+.blue { background: #d9f1ff; }
+.green { background: #d9f5ce; }
+.purple { background: #e9ddff; }
+
+.reward {
+    margin-top: 35px;
+    background: #fff0b7;
+    padding: 20px;
+    border-radius: 20px;
+    font-size: 20px;
+}
+
+/* HEADINGS */
+
+.page h1 {
+    font-size: clamp(27px, 4vw, 38px);
+    color: #419351;
+    margin: 10px 0;
+}
+
+.subtitle {
+    font-size: 19px;
+    margin-bottom: 25px;
+}
+
+/* FOOD CARDS */
+
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 18px;
+    margin: 25px auto;
+}
+
+.food-card {
+    background: white;
+    padding: 20px 10px;
+    border-radius: 22px;
+    box-shadow: 0 4px 12px #00000010;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: 0.25s;
+    font-family: inherit;
+}
+
+.food-card:hover {
+    border-color: #a5dc9c;
+    transform: scale(1.05);
+}
+
+.food-emoji {
+    display: block;
+    font-size: 55px;
+}
+
+.food-name {
+    font-size: 20px;
+    font-weight: bold;
+    color: #477e4c;
+}
+
+.category-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.category-buttons button {
+    background: #ffe7a8;
+    border: none;
+    border-radius: 25px;
+    padding: 10px 22px;
+    font-size: 16px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* BASKET GAME */
+
+.basket-score {
+    background: #fff0bd;
+    padding: 12px;
+    border-radius: 20px;
+    display: inline-block;
+    font-size: 19px;
+    margin: 10px;
+}
+
+.basket-area {
+    background: #fff3d6;
+    border: 3px dashed #e6b95c;
+    border-radius: 25px;
+    padding: 25px;
+    min-height: 160px;
+    margin: 25px auto;
+    max-width: 650px;
+}
+
+.basket-icon {
+    font-size: 65px;
+}
+
+#basketItems {
+    font-size: 22px;
+    overflow-wrap: anywhere;
+}
+
+.reset-btn {
+    background: #ffbd91;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 16px;
+    margin: 10px;
+}
+
+/* COLOR SORTING */
+
+.sort-question {
+    background: white;
+    border-radius: 25px;
+    padding: 20px;
+    max-width: 500px;
+    margin: 20px auto;
+}
+
+.sort-question h2 {
+    font-size: 25px;
+}
+
+#colorEmoji {
+    font-size: 55px;
+}
+
+.message {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 15px;
+    min-height: 35px;
+}
+
+/* GARDEN */
+
+.garden-area {
+    background: linear-gradient(#c9efff 65%, #c8edac 65%);
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 30px;
+    border-radius: 25px;
+    position: relative;
+    min-height: 300px;
+}
+
+.sun {
+    font-size: 60px;
+    text-align: right;
+}
+
+.plant {
+    font-size: 95px;
+    margin-top: 15px;
+    animation: bounce 2s infinite;
+}
+
+.soil {
+    font-size: 30px;
+    color: #986a3b;
+}
+
+.garden-area + h2 {
+    margin: 15px;
+}
+
+/* QUIZ */
+
+.quiz-box {
+    background: white;
+    border-radius: 30px;
+    padding: 30px 20px;
+    max-width: 600px;
+    margin: 25px auto;
+    box-shadow: 0 5px 20px #00000010;
+}
+
+#quizEmoji {
+    font-size: 75px;
+    margin: 15px;
+}
+
+.quiz-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.quiz-options button {
+    background: #e6f7dc;
+    border: 2px solid #c3e7b7;
+    padding: 15px;
+    border-radius: 18px;
+    font-size: 18px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.quiz-options button:disabled {
+    cursor: default;
+    opacity: 0.8;
+}
+
+.quiz-options button.correct {
+    background: #a9eaa3;
+}
+
+.quiz-options button.wrong {
+    background: #ffd1d1;
+}
+
+/* FOOTER */
+
+footer {
+    background: #d8f1cd;
+    text-align: center;
+    padding: 25px;
+    font-size: 17px;
+    margin-top: 30px;
+}
+
+/* ANIMATIONS */
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    header {
+        padding: 12px 4%;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .sound-btn {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+
+    .page {
+        padding: 25px 5%;
+    }
+
+    .hero {
+        padding: 40px 15px;
+    }
+
+    .game-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .game-card {
+        padding: 18px 8px;
+    }
+
+    .game-icon {
+        font-size: 45px;
+    }
+
+    .game-card h3 {
+        font-size: 17px;
+    }
+
+    .game-card p {
+        font-size: 13px;
+    }
+
+    .food-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .quiz-options {
+        grid-template-columns: 1fr;
+    }
+}
