@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Little Bakery 🧁</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🧁 Sweet Little Bakery</div>
+    <button id="soundButton" onclick="toggleSound()">🔊 Sound On</button>
+</header>
+
+<!-- WELCOME -->
+<section class="welcome">
+    <div class="welcome-text">
+        <h1>Welcome to Our Little Bakery! 🍰</h1>
+        <p>Mix, decorate, bake and have lots of fun!</p>
+        <button class="pink-btn" onclick="talk('benny', 'Hello little baker! Welcome to my sweet bakery! Let us make something yummy!')">
+            Meet Benny! 🐻
+        </button>
+    </div>
+    <div class="welcome-art">🧁 🍩 🍪 🍰</div>
+</section>
+
+<!-- TALKING FRIEND -->
+<section class="friend-section">
+    <div class="friend-character" id="friendCharacter">🐻</div>
+
+    <div class="friend-message">
+        <h2 id="friendName">Benny the Bear</h2>
+        <p id="friendText">
+            Hello little baker! What shall we make today?
+        </p>
+        <div class="friend-buttons">
+            <button onclick="talk('benny')">🐻 Benny</button>
+            <button onclick="talk('rosie')">🐰 Rosie</button>
+            <button onclick="talk('coco')">🐱 Coco</button>
+            <button onclick="talk('freddy')">🐸 Freddy</button>
+        </div>
+    </div>
+</section>
+
+<!-- NAVIGATION -->
+<nav>
+    <button onclick="showGame('home')">🏠 Home</button>
+    <button onclick="showGame('cake')">🎂 Cake</button>
+    <button onclick="showGame('cupcake')">🧁 Cupcakes</button>
+    <button onclick="showGame('cookies')">🍪 Cookies</button>
+    <button onclick="showGame('shop')">🛍️ Shop</button>
+</nav>
+
+<main>
+
+    <!-- HOME -->
+    <section id="home" class="game-section active">
+        <h2>🌸 What Would You Like To Make?</h2>
+
+        <div class="activity-grid">
+            <div class="activity-card pink-card" onclick="showGame('cake')">
+                <span>🎂</span>
+                <h3>Make a Cake</h3>
+                <p>Choose your favourite cake!</p>
+                <button>Play Now!</button>
+            </div>
+
+            <div class="activity-card yellow-card" onclick="showGame('cupcake')">
+                <span>🧁</span>
+                <h3>Decorate Cupcakes</h3>
+                <p>Add frosting and sprinkles!</p>
+                <button>Play Now!</button>
+            </div>
+
+            <div class="activity-card green-card" onclick="showGame('cookies')">
+                <span>🍪</span>
+                <h3>Cookie Maker</h3>
+                <p>Make funny-shaped cookies!</p>
+                <button>Play Now!</button>
+            </div>
+
+            <div class="activity-card purple-card" onclick="showGame('shop')">
+                <span>🐻</span>
+                <h3>Serve Customers</h3>
+                <p>Make friends happy!</p>
+                <button>Play Now!</button>
+            </div>
+        </div>
+
+        <div class="stars-box">
+            ⭐ Your Bakery Stars: <span id="starCount">0</span>
+        </div>
+    </section>
+
+
+    <!-- CAKE MAKER -->
+    <section id="cake" class="game-section">
+        <button class="back-btn" onclick="showGame('home')">⬅ Back Home</button>
+
+        <h2>🎂 Let's Make a Cake!</h2>
+        <p>First choose a cake flavour!</p>
+
+        <div class="choices">
+            <button onclick="chooseCake('🍫', 'Chocolate')">🍫 Chocolate</button>
+            <button onclick="chooseCake('🍓', 'Strawberry')">🍓 Strawberry</button>
+            <button onclick="chooseCake('🍦', 'Vanilla')">🍦 Vanilla</button>
+        </div>
+
+        <div class="cake-display">
+            <div id="cakeEmoji">🎂</div>
+            <p id="cakeLabel">Your cake is waiting!</p>
+        </div>
+
+        <h3>Choose your decorations!</h3>
+
+        <div class="choices">
+            <button onclick="decorateCake('🍒')">🍒 Cherry</button>
+            <button onclick="decorateCake('🍓')">🍓 Strawberry</button>
+            <button onclick="decorateCake('🍫')">🍫 Chocolate</button>
+            <button onclick="decorateCake('🌈')">🌈 Rainbow</button>
+            <button onclick="decorateCake('✨')">✨ Sparkles</button>
+        </div>
+
+        <div class="decoration-area" id="cakeDecorations">
+            Your decorations will appear here!
+        </div>
+
+        <button class="pink-btn" onclick="finishCake()">🎉 Finish My Cake!</button>
+        <button class="reset-btn" onclick="resetCake()">Start Again ↻</button>
+    </section>
+
+
+    <!-- CUPCAKE MAKER -->
+    <section id="cupcake" class="game-section">
+        <button class="back-btn" onclick="showGame('home')">⬅ Back Home</button>
+
+        <h2>🧁 Cupcake Decorating Time!</h2>
+        <p>Choose a frosting colour!</p>
+
+        <div class="choices">
+            <button onclick="changeFrosting('#ff9cbd', 'Pink')">🩷 Pink</button>
+            <button onclick="changeFrosting('#a9d9ff', 'Blue')">💙 Blue</button>
+            <button onclick="changeFrosting('#b7e7a5', 'Green')">💚 Green</button>
+            <button onclick="changeFrosting('#d9b4ff', 'Purple')">💜 Purple</button>
+            <button onclick="changeFrosting('#ffe18c', 'Yellow')">💛 Yellow</button>
+        </div>
+
+        <div class="cupcake-display">
+            <div class="cupcake-top" id="cupcakeTop">🧁</div>
+            <div id="cupcakeToppings"></div>
+        </div>
+
+        <p id="frostingLabel">Your cupcake is waiting!</p>
+
+        <h3>Add some toppings!</h3>
+
+        <div class="choices">
+            <button onclick="addTopping('🍓')">🍓</button>
+            <button onclick="addTopping('🍒')">🍒</button>
+            <button onclick="addTopping('🍬')">🍬</button>
+            <button onclick="addTopping('🌟')">🌟</button>
+            <button onclick="addTopping('🍫')">🍫</button>
+        </div>
+
+        <button class="pink-btn" onclick="finishCupcake()">Yummy! Finish!</button>
+        <button class="reset-btn" onclick="resetCupcake()">Start Again ↻</button>
+    </section>
+
+
+    <!-- COOKIE MAKER -->
+    <section id="cookies" class="game-section">
+        <button class="back-btn" onclick="showGame('home')">⬅ Back Home</button>
+
+        <h2>🍪 Cookie Maker!</h2>
+        <p>Choose your cookie shape!</p>
+
+        <div class="choices">
+            <button onclick="makeCookie('❤️')">❤️ Heart</button>
+            <button onclick="makeCookie('⭐')">⭐ Star</button>
+            <button onclick="makeCookie('🌸')">🌸 Flower</button>
+            <button onclick="makeCookie('🐻')">🐻 Bear</button>
+            <button onclick="makeCookie('🌙')">🌙 Moon</button>
+        </div>
+
+        <div class="cookie-display">
+            <div id="cookieEmoji">🍪</div>
+            <p id="cookieLabel">Pick a cookie shape!</p>
+        </div>
+
+        <h3>Choose a topping!</h3>
+
+        <div class="choices">
+            <button onclick="cookieTopping('🍫')">🍫 Chocolate</button>
+            <button onclick="cookieTopping('🍬')">🍬 Candy</button>
+            <button onclick="cookieTopping('🌈')">🌈 Rainbow</button>
+        </div>
+
+        <div id="cookieDecorations" class="decoration-area"></div>
+
+        <button class="pink-btn" onclick="finishCookie()">My Cookie is Ready!</button>
+        <button class="reset-btn" onclick="resetCookie()">Start Again ↻</button>
+    </section>
+
+
+    <!-- CUSTOMER SHOP -->
+    <section id="shop" class="game-section">
+        <button class="back-btn" onclick="showGame('home')">⬅ Back Home</button>
+
+        <h2>🛍️ Welcome to the Bakery Shop!</h2>
+        <p>Our little friends are hungry. Can you help them?</p>
+
+        <div class="customer-box">
+            <div id="customerEmoji">🐰</div>
+            <h3 id="customerName">Rosie the Bunny</h3>
+            <p id="customerRequest">I would love a cupcake!</p>
+        </div>
+
+        <h3>What would you like to serve?</h3>
+
+        <div class="choices">
+            <button onclick="serveFood('🎂', 'Cake')">🎂 Cake</button>
+            <button onclick="serveFood('🧁', 'Cupcake')">🧁 Cupcake</button>
+            <button onclick="serveFood('🍪', 'Cookie')">🍪 Cookie</button>
+            <button onclick="serveFood('🍩', 'Donut')">🍩 Donut</button>
+        </div>
+
+        <p id="shopMessage" class="shop-message">
+            Choose something yummy!
+        </p>
+
+        <button class="pink-btn" onclick="nextCustomer()">Next Customer ➡</button>
+    </section>
+
+</main>
+
+<footer>
+    <h3>🧁 Sweet Little Bakery</h3>
+    <p>Made with sprinkles, smiles and lots of love! 💗</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
