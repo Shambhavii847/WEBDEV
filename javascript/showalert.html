@@ -14,15 +14,23 @@
         }
     </style>
 </head>
+
+
 <body>
     <button onclick="alert('HII JS')">SHOW ALERT</button>
     <button onclick="console.log('Hello, javascript!')">CONSOLE LOG</button> 
     <p id="demo">OLD TEXT</p>
+    <p id="test">TEST PARA</p>
     <script>
         document.getElementById("demo").innerHTML = "<h2><i>NEW TEXT</i></h2>";
-    </script>
-    <script>
+        document.getElementById("test").textContent = "This is test para";
         document.write("<h1>This is document.write() method</h1>");
+        
+        let name;
+        name="shambhavi";
+        let age=18;
+        console.log(name);
+        console.log(age);
     </script>
 </body>
 </html>
