@@ -4,9 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <style>
+        button{
+            padding: 10px;
+            margin: 10px;
+            font-size: 20px;
+            background-color: rgb(255, 182, 226);
+            border-radius: 10px;
+        }
+    </style>
 </head>
 <body>
     <button onclick="alert('HII JS')">SHOW ALERT</button>
     <button onclick="console.log('Hello, javascript!')">CONSOLE LOG</button> 
+    <p id="demo">OLD TEXT</p>
+    <script>
+        document.getElementById("demo").innerHTML = "<h2><i>NEW TEXT</i></h2>";
+    </script>
+    <script>
+        document.write("<h1>This is document.write() method</h1>");
+    </script>
 </body>
 </html>
